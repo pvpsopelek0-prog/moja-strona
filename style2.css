@@ -1,0 +1,42 @@
+@import url('https://fonts.googleapis.com/css2?family=Russo+One&family=Rajdhani:wght@500;700&display=swap');
+* { font-family: 'Rajdhani', sans-serif; }
+
+/* ziarno filmowe + winieta nad grą */
+body::before { content: ''; position: fixed; inset: 0; z-index: 8; pointer-events: none; opacity: .13; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+body::after { content: ''; position: fixed; inset: 0; z-index: 8; pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(10,0,25,.55) 100%); }
+#lines { position: fixed; inset: 0; z-index: 9; pointer-events: none; }
+
+/* MENU */
+#menu { background: linear-gradient(180deg, rgba(24,6,48,.62), rgba(255,80,60,.16) 72%, rgba(8,4,16,.94)); backdrop-filter: blur(2px); }
+#menu h1 { font-family: 'Russo One', sans-serif; font-size: 96px; line-height: .9; letter-spacing: -2px; transform: skewX(-10deg); margin-bottom: 30px;
+  text-shadow: 4px 4px 0 #ff2a6d, 9px 9px 0 rgba(0,0,0,.45); }
+#menu h1 span { color: #ffbe0b; }
+#menu h1::after { content: 'ドリフト'; display: block; font-size: 22px; letter-spacing: 20px; color: #ff2a6d; margin-top: 10px; text-shadow: none; }
+.label { font-size: 14px; color: #ffbe0b; letter-spacing: 3px; }
+.opt { background: rgba(10,6,20,.72); border: 0; border-left: 4px solid #ff2a6d; border-radius: 0; transform: skewX(-10deg);
+  font-size: 16px; font-weight: 700; padding: 9px 18px; letter-spacing: 1px; }
+.opt:hover { background: rgba(255,42,109,.35); }
+.opt.active { background: #ffbe0b; color: #140a22; box-shadow: 6px 6px 0 #ff2a6d; }
+#start-btn { font-family: 'Russo One', sans-serif; border-radius: 0; transform: skewX(-10deg); padding: 16px 64px; font-size: 24px; box-shadow: 7px 7px 0 #ffbe0b; }
+#start-btn:hover { transform: skewX(-10deg) translate(-2px,-2px); box-shadow: 10px 10px 0 #ffbe0b; }
+#stats { width: 340px; margin: 14px auto 0; }
+.st { display: flex; align-items: center; gap: 10px; margin: 4px 0; font-size: 13px; color: #cbd0dc; }
+.st b { width: 58px; text-align: left; letter-spacing: 2px; }
+.st { background: rgba(255,255,255,.08); height: 8px; position: relative; }
+.st i { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, #ff2a6d, #ffbe0b); transition: width .3s; }
+.st b { position: absolute; left: -68px; top: -6px; }
+
+/* HUD */
+#hud::before, #hud::after { content: ''; position: absolute; left: 0; right: 0; height: 5vh; background: #000; }
+#hud::before { top: 0; } #hud::after { bottom: 0; }
+#top-hud { top: calc(5vh + 14px); }
+#track-name { font-family: 'Russo One', sans-serif; font-size: 18px; font-style: normal; transform: skewX(-10deg); }
+#drift-status { font-family: 'Russo One', sans-serif; font-size: 42px; position: absolute; left: 50%; top: 70px; transform: translateX(-50%) skewX(-10deg);
+  color: #fff; text-shadow: 3px 3px 0 #ff2a6d, 0 0 22px rgba(255,42,109,.7); }
+#speed-panel { bottom: calc(5vh + 16px); }
+#speed-num { font-family: 'Russo One', sans-serif; font-size: 104px; font-style: normal; transform: skewX(-10deg); text-shadow: 5px 5px 0 #ff2a6d; }
+#nitro-wrap { width: 230px; height: 12px; border-radius: 0; transform: skewX(-20deg); }
+#gear { font-family: 'Russo One', sans-serif; font-size: 26px; }
+#controls { bottom: calc(5vh + 16px); background: rgba(0,0,0,.45); border-radius: 0; opacity: .7; }
